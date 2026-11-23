@@ -195,10 +195,23 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .mi-amt{font-size:.82rem;color:var(--muted);flex-shrink:0;font-variant-numeric:tabular-nums}
 
 /* ===== TRAINING ===== */
-.workout-banner{background:var(--surf);border:1px solid var(--bdr-g);border-radius:var(--r2);padding:28px;margin-bottom:22px;text-align:center}
+.workout-banner{background:var(--surf);border:1px solid var(--bdr-g);border-radius:var(--r2);padding:20px 18px;margin-bottom:12px;text-align:center}
 .wk-day-lbl{font-size:.66rem;color:var(--gold);font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
-.wk-name{font-family:var(--serif);font-size:1.9rem;font-weight:500;margin-bottom:6px;letter-spacing:0}
+.wk-name{font-family:var(--serif);font-size:1.6rem;font-weight:500;margin-bottom:6px;letter-spacing:0}
 .wk-meta{color:var(--muted);font-size:.86rem}
+.wk-fold{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r2);margin-bottom:12px;overflow:hidden}
+.wk-fold>summary{list-style:none;cursor:pointer;padding:13px 18px;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--muted);display:flex;align-items:center;justify-content:space-between;user-select:none}
+.wk-fold>summary::-webkit-details-marker{display:none}
+.wk-fold>summary::after{content:'+';color:var(--gold);font-size:1rem;font-weight:400}
+.wk-fold[open]>summary::after{content:'–'}
+.wk-fold[open]>summary{color:var(--txt);border-bottom:1px solid var(--bdr)}
+.wk-fold .anatomy-section{border:none;border-radius:0;margin-bottom:0}
+.wk-notes-list{margin:0;padding:12px 18px 14px 34px;font-size:.84rem;line-height:1.55;color:var(--txt)}
+.wk-notes-list li{margin-bottom:5px}
+.wk-notes-list li::marker{color:var(--gold)}
+.ex-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.ex-tag{font-size:.72rem;color:var(--muted);background:var(--surf2);border:1px solid var(--bdr);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.ex-tag-gold{color:var(--gold);border-color:var(--bdr-g)}
 
 /* Permanent "session i gang"-banner — synlig uanset om fuldskærmsvisningen er åben eller minimeret,
    så det aldrig er tvivlsomt om man er midt i en træning. */
@@ -269,7 +282,8 @@ body.sv-lock{overflow:hidden}
 .player-skip-set-btn{display:block;margin:10px auto 0;background:none;border:none;color:var(--muted);font-size:.76rem;text-decoration:underline;cursor:pointer;padding:6px}
 .ex-video-btn{background:none;border:1px solid rgba(255,70,70,.35);border-radius:6px;color:#ff6b6b;font-size:.72rem;font-weight:600;padding:4px 8px;cursor:pointer;white-space:nowrap;letter-spacing:.04em;flex-shrink:0;transition:all var(--trans)}
 .ex-video-btn:hover{background:rgba(255,70,70,.12);border-color:rgba(255,70,70,.7)}
-.workout-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.workout-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:sticky;bottom:16px;z-index:20;padding:12px 0;background:linear-gradient(to top,var(--bg) 60%,transparent)}
+@media(max-width:768px){.workout-actions{bottom:calc(64px + env(safe-area-inset-bottom));margin:0 -14px;padding:14px}.workout-actions .btn{flex:1}}
 /* Video modal */
 .vid-modal-inner{background:var(--surf);border:1px solid var(--bdr-g);border-radius:var(--r2);padding:20px;width:100%;max-width:700px;position:relative}
 .vid-close-btn{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--muted);font-size:1.6rem;cursor:pointer;line-height:1}
@@ -370,21 +384,27 @@ body.sv-lock{overflow:hidden}
 /* ── Set log ── */
 .ex-prev-hint{font-size:.74rem;color:var(--gold);margin-top:5px;font-family:var(--serif);font-style:italic;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
 .set-log-area{padding:12px 16px 8px;border-top:1px solid var(--bdr);background:var(--surf2);max-width:100%;overflow:hidden}
-.set-log-prev{font-size:.72rem;color:var(--muted);margin-bottom:10px;font-family:var(--serif);font-style:italic;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
 .slp-lbl{display:inline-block;background:var(--surf2);color:var(--muted);border:1px solid var(--bdr);border-radius:5px;padding:1px 7px;font-size:.6rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-style:normal;font-family:var(--sans,inherit)}
 .slp-today-lbl{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 6px 2px;padding-top:10px;border-top:1px dashed var(--bdr-g)}
-.set-log-row{display:grid;grid-template-columns:16px minmax(0,1fr) 8px minmax(0,1fr) minmax(0,48px) 22px;align-items:center;gap:5px;margin-bottom:7px;font-size:.82rem;transition:opacity .2s ease}
+.slp-tip{display:block;margin-top:4px;font-size:.66rem;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.set-log-row{display:grid;grid-template-columns:20px minmax(0,62px) minmax(0,1fr) minmax(0,1fr) minmax(0,46px) 28px;align-items:center;gap:6px;margin-bottom:8px;font-size:.82rem;transition:opacity .2s ease}
+.set-log-head{margin-bottom:4px}
+.set-log-head span{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:center}
+.set-log-head span:first-child{text-align:left}
 .set-log-row.locked{opacity:.55}
 .set-log-row.locked.skipped{opacity:.38}
-.set-log-lbl{color:var(--muted);font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
-.set-inp{background:var(--surf);border:1px solid var(--bdr);border-radius:8px;padding:6px 4px;color:var(--txt);font-size:.86rem;width:100%;min-width:0;text-align:center;outline:none;-moz-appearance:textfield;font-family:inherit;font-weight:500}
+.set-log-lbl{color:var(--muted);font-weight:700;font-size:.78rem;letter-spacing:.06em}
+.set-prev-chip{background:none;border:1px dashed var(--bdr);border-radius:8px;color:var(--muted);font-size:.74rem;font-family:inherit;padding:9px 2px;text-align:center;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all var(--trans)}
+.set-prev-chip:hover,.set-prev-chip:active{border-color:var(--gold);color:var(--gold)}
+.set-prev-chip.empty{border-color:transparent;cursor:default;color:var(--dim)}
+.set-log-row.locked .set-prev-chip{pointer-events:none}
+.set-inp{background:var(--surf);border:1px solid var(--bdr);border-radius:8px;padding:9px 4px;color:var(--txt);font-size:16px;width:100%;min-width:0;text-align:center;outline:none;-moz-appearance:textfield;font-family:inherit;font-weight:600}
+.set-inp::placeholder{color:var(--dim);font-weight:400;opacity:1}
 .set-inp::-webkit-inner-spin-button,.set-inp::-webkit-outer-spin-button{-webkit-appearance:none}
 .set-inp:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,169,97,.15)}
-.set-inp.prefilled{color:var(--dim);font-style:italic}
 .set-inp:read-only{background:var(--surf3);color:var(--dim);border-color:var(--bdr);cursor:default}
-.set-inp-x{color:var(--dim);font-size:.78rem;text-align:center}
 .set-inp-rpe{color:var(--gold)}
-.set-edit-btn{background:none;border:none;color:var(--muted);font-size:.85rem;cursor:pointer;padding:0;line-height:1;width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.set-edit-btn{background:none;border:none;color:var(--muted);font-size:.85rem;cursor:pointer;padding:0;line-height:1;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px}
 .set-edit-btn:hover{color:var(--gold);background:var(--surf3)}
 .ex-spark{display:block;width:100%;max-width:220px;height:34px;margin:2px 0 10px}
 
@@ -861,12 +881,19 @@ body.sv-lock{overflow:hidden}
         <div class="wk-name" id="wk-name">Indlæser...</div>
         <div class="wk-meta" id="wk-meta"></div>
       </div>
+      <!-- Coachens programnoter: foldet sammen, så de ikke fylder over øvelserne -->
+      <details id="wk-notes" class="wk-fold hidden">
+        <summary>Programnoter fra din coach</summary>
+        <ul id="wk-notes-list" class="wk-notes-list"></ul>
+      </details>
       <div id="wk-session-status" class="wk-session-status hidden" onclick="updatePlayerUI(); openSessionView();">
         <span class="wss-dot"></span>
         <span class="wss-txt" id="wk-session-status-txt"></span>
         <span class="wss-arrow">ÅBN ▸</span>
       </div>
-      <!-- Muskel anatomi diagram -->
+      <!-- Muskel anatomi diagram (foldet sammen som standard) -->
+      <details id="anatomy-fold" class="wk-fold">
+      <summary>Muskler du træner i dag</summary>
       <div id="anatomy-section" class="anatomy-section hidden">
         <div class="anatomy-views">
           <div class="anatomy-view-wrap">
@@ -935,6 +962,7 @@ body.sv-lock{overflow:hidden}
           <div id="muscle-legend-content"><div class="anatomy-no-workout">Vælg en træningsdag</div></div>
         </div>
       </div>
+      </details>
 
       <div class="ex-list" id="ex-list"></div>
       <div class="workout-actions">
@@ -1466,7 +1494,7 @@ function restoreWKState(selectedDay) {
   if (saved.day !== selectedDay || !savedAt || Date.now() - savedAt > 20 * 60 * 60 * 1000) return;
   Object.entries(saved.inputs || {}).forEach(([id, val]) => {
     const el = document.getElementById(id);
-    if (el) { el.value = val; el.classList.remove('prefilled'); }
+    if (el) el.value = val;
   });
   WK.started = saved.started;
   WK.exIdx = saved.exIdx || 0;
@@ -1492,11 +1520,51 @@ function restoreWKState(selectedDay) {
   }
 }
 
-// Fjerner "prefilled"-visningen (sidste gangs tal) i det øjeblik klienten selv rører feltet —
-// derefter er det klientens eget indtastede tal, ikke længere bare en reference til sidst.
+// Viser coachens programnoter som punktliste i en sammenfoldet boks. Noterne er fritekst,
+// så de deles op i sætninger (punktum efterfulgt af stort bogstav) eller linjeskift.
+function renderWkNotes(notes) {
+  const box = document.getElementById('wk-notes');
+  const list = document.getElementById('wk-notes-list');
+  if (!box || !list) return;
+  const parts = (notes || '').split(/\n+|(?<=\.)\s+(?=[A-ZÆØÅ])/).map(s => s.trim()).filter(Boolean);
+  box.classList.toggle('hidden', !parts.length);
+  list.innerHTML = parts.map(p => `<li>${escHtml(p)}</li>`).join('');
+}
+
+// Når klienten skriver en vægt, bliver den forslaget (placeholder) for de næste tomme sæt
+// i samme øvelse — de fleste løfter samme vægt i flere sæt.
 function onSetInput(el) {
-  el.classList.remove('prefilled');
+  const m = el.id.match(/^sw-(\d+)-(\d+)$/);
+  if (m) {
+    const i = +m[1], sets = WK.exercises?.[i]?.sets || 0;
+    for (let j = +m[2] + 1; j < sets; j++) {
+      const next = document.getElementById(`sw-${i}-${j}`);
+      if (!next || next.value || next.readOnly) continue;
+      next.placeholder = el.value || next.dataset.prev || 'kg';
+    }
+  }
   saveWKState();
+}
+
+// Tryk på "Sidst"-chippen: kopierer sidste gangs kg + reps ind i sættet.
+function copyPrevSet(i, j) {
+  const row = document.getElementById(`slr-${i}-${j}`);
+  if (!row || row.classList.contains('locked')) return;
+  const w = document.getElementById(`sw-${i}-${j}`);
+  const r = document.getElementById(`sr-${i}-${j}`);
+  if (w && w.dataset.prev !== '') { w.value = w.dataset.prev; onSetInput(w); }
+  if (r && r.dataset.prev !== '') r.value = r.dataset.prev;
+  haptic(8);
+  saveWKState();
+}
+
+// Ved "✓ sæt udført": tomme felter får forslaget (placeholder), så "samme som sidst"
+// kan logges med ét tryk. Kun rene tal-placeholders bruges (ikke "kg"/"reps").
+function fillSetFromPlaceholders(i, j) {
+  ['sw', 'sr'].forEach(p => {
+    const el = document.getElementById(`${p}-${i}-${j}`);
+    if (el && el.value === '' && el.placeholder !== '' && !isNaN(+el.placeholder)) el.value = el.placeholder;
+  });
 }
 
 function lockSetRow(i, j, skipped) {
@@ -2641,6 +2709,8 @@ async function loadTraining() {
     const isActive = S.profile?.status === 'active';
     document.getElementById('wk-name').textContent = isActive ? 'Træningsplan på vej...' : 'Afventer godkendelse';
     document.getElementById('wk-meta').textContent = '';
+    renderWkNotes(null);
+    document.getElementById('anatomy-fold')?.classList.add('hidden');
     document.getElementById('wk-day-lbl').textContent = '';
     document.getElementById('ex-list').innerHTML = `
       <div style="text-align:center;padding:60px 20px">
@@ -2732,6 +2802,8 @@ function renderTrainingDay(selectedDay) {
   if (!day) {
     document.getElementById('wk-name').textContent = 'Hviledag';
     document.getElementById('wk-meta').textContent = 'Restitution — kroppen vokser når den hviler.';
+    renderWkNotes(null);
+    document.getElementById('anatomy-fold')?.classList.add('hidden');
     const altBtns = trainingDays.map(d => `<button class="btn btn-outline btn-sm" onclick="switchDay('${d}')">${d}</button>`).join('');
     document.getElementById('ex-list').innerHTML = `
       <div class="empty-state"><p>Hviledag — nyd restitutionen.</p></div>
@@ -2748,24 +2820,36 @@ function renderTrainingDay(selectedDay) {
   }
 
   document.getElementById('wk-name').textContent = day.name || selectedDay + 's træning';
-  document.getElementById('wk-meta').textContent = `${day.exercises?.length || 0} øvelser · ${wd.program_name || ''}${wd.notes ? ' · ' + wd.notes : ''}`;
+  // Kort meta-linje; de lange coach-noter vises i stedet i den sammenfoldede "Programnoter".
+  const totalSets = (day.exercises || []).reduce((a, e) => a + (+e.sets || 0), 0);
+  document.getElementById('wk-meta').textContent = `${day.exercises?.length || 0} øvelser · ${totalSets} sæt${wd.program_name ? ' · ' + wd.program_name : ''}`;
+  renderWkNotes(wd.notes);
+  document.getElementById('anatomy-fold')?.classList.remove('hidden');
 
   const exs = day.exercises || [];
   document.getElementById('ex-list').innerHTML = exs.map((ex, i) => {
     const prev = S.strengthLogs?.[ex.name];
     const prevHint = prev?.length ? `<div class="ex-prev-hint"><span class="slp-lbl">Sidst</span> ${prev.map(s => `${s.kg}kg×${s.reps}`).join(' · ')}</div>` : '';
-    const prevHtml = prev?.length ? `<div class="set-log-prev"><span class="slp-lbl">Sidst</span> ${prev.map(s => `${s.kg}kg × ${s.reps}`).join(' · ')}</div>` : '';
+    // Sidste gangs tal vises som grå placeholder (ikke som value), så klienten bare kan skrive
+    // det nye tal uden først at slette det gamle. Tomt felt + "✓" = brug de grå tal (se fillSetFromPlaceholders).
+    const setHeader = `
+      <div class="set-log-row set-log-head">
+        <span>Sæt</span><span>Sidst</span><span>Kg</span><span>Reps</span><span>RPE</span><span></span>
+      </div>`;
     const setInputs = Array.from({ length: ex.sets }, (_, j) => {
       const prevSet = prev?.find(s => s.set === j + 1);
       const pKg = prevSet?.kg ?? '';
       const pReps = prevSet?.reps ?? '';
+      const prevCell = pKg !== ''
+        ? `<button type="button" class="set-prev-chip" onclick="copyPrevSet(${i},${j})" title="Brug sidste gangs tal">${pKg}×${pReps === '' ? '–' : pReps}</button>`
+        : `<span class="set-prev-chip empty">–</span>`;
       return `
       <div class="set-log-row" id="slr-${i}-${j}">
         <span class="set-log-lbl">${j+1}</span>
-        <input id="sw-${i}-${j}" class="set-inp${pKg !== '' ? ' prefilled' : ''}" type="number" step="0.5" placeholder="kg" min="0" value="${pKg}" oninput="onSetInput(this)">
-        <span class="set-inp-x">×</span>
-        <input id="sr-${i}-${j}" class="set-inp${pReps !== '' ? ' prefilled' : ''}" type="number" placeholder="reps" min="0" value="${pReps}" oninput="onSetInput(this)">
-        <input id="sq-${i}-${j}" class="set-inp set-inp-rpe" type="number" placeholder="RPE" min="1" max="10" step="1" oninput="saveWKState()" title="RPE (valgfri, 1-10) — hvor hårdt føltes sættet">
+        ${prevCell}
+        <input id="sw-${i}-${j}" class="set-inp" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${pKg !== '' ? pKg : 'kg'}" data-prev="${pKg}" onfocus="this.select()" oninput="onSetInput(this)">
+        <input id="sr-${i}-${j}" class="set-inp" type="number" inputmode="numeric" min="0" placeholder="${pReps !== '' ? pReps : 'reps'}" data-prev="${pReps}" onfocus="this.select()" oninput="onSetInput(this)">
+        <input id="sq-${i}-${j}" class="set-inp set-inp-rpe" type="number" inputmode="numeric" placeholder="–" min="1" max="10" step="1" onfocus="this.select()" oninput="saveWKState()" title="RPE (valgfri, 1-10) — hvor hårdt føltes sættet">
         <button type="button" class="set-edit-btn hidden" id="seb-${i}-${j}" title="Ret sæt" aria-label="Ret sæt">✎</button>
       </div>`;
     }).join('');
@@ -2775,16 +2859,20 @@ function renderTrainingDay(selectedDay) {
       <div class="ex-num" id="exn-${i}">${i + 1}</div>
       <div class="ex-info">
         <div class="ex-nm">${escHtml(ex.name)} ${vidBtn}</div>
-        <div class="ex-det">${escHtml(ex.sets)} sæt &times; ${escHtml(ex.reps)} reps${ex.weight ? ' &bull; ' + escHtml(ex.weight) : ''} &bull; Hvile: ${escHtml(ex.rest)}s</div>
+        <div class="ex-tags">
+          <span class="ex-tag">${escHtml(ex.sets)} × ${escHtml(ex.reps)}</span>
+          ${ex.weight ? `<span class="ex-tag ex-tag-gold">${escHtml(ex.weight)}</span>` : ''}
+          <span class="ex-tag">⏱ ${escHtml(ex.rest)}s</span>
+        </div>
         ${prevHint}
       </div>
       <div class="ex-sdots" id="esd-${i}">
         ${Array.from({ length: ex.sets }, (_, j) => `<div class="ex-sdot" id="esd-${i}-${j}"></div>`).join('')}
       </div>
       <div class="set-log-area" id="sla-${i}" style="display:none">
-        ${prevHtml}
         <canvas id="spark-${i}" class="ex-spark" width="220" height="34"></canvas>
-        <div class="slp-today-lbl">I dag</div>
+        <div class="slp-today-lbl">I dag${prev?.length ? ' <span class="slp-tip">Grå tal = sidst. Tryk ✓ for at gentage, eller skriv nyt.</span>' : ''}</div>
+        ${setHeader}
         ${setInputs}
       </div>
     </div>`;
@@ -2948,6 +3036,7 @@ function completeSet() {
   const done = WK.setsDone[exIdx];
   const dot = document.getElementById(`esd-${exIdx}-${done - 1}`);
   if (dot) dot.classList.add('done');
+  fillSetFromPlaceholders(exIdx, done - 1);
   lockSetRow(exIdx, done - 1);
   updatePlayerUI();
   saveWKState();
